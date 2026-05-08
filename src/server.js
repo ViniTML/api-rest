@@ -1,12 +1,15 @@
 const express = require('express');
 
 const connectDatabase = require('./config/database.js');
+const limiter = require('./config/rate-limit.js');
 const Aluno = require('./models/Aluno');
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+
+app.use(limiter);
 
 app.get('/', (req, res) => {
   res.json({ mensagem: 'API REST em Node.js com Express.' });
